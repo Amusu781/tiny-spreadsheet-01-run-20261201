@@ -1,4 +1,5 @@
-import{readdirSync as a,readFileSync as b,writeFileSync as d,mkdirSync as g,rmSync as e}from'node:fs';const E=v=>v&&v.e;const A=Array.isArray;const Y=(v,t)=>typeof v==t;const _V={e:'#VALUE!'},_A={e:'#N/A'},_R={e:'#REF!'},_U={e:'#NUM!'},_D={e:'#DIV/0!'},_C={e:'#CIRC!'},_M={e:'#NAME?'},_T='TRUE',_F='FALSE';
+import{readdirSync as a,readFileSync as b,writeFileSync as d,mkdirSync as g,rmSync as e}from'node:fs';const E=v=>v&&v.e;
+const A=Array.isArray;const Y=(v,t)=>typeof v==t;const _V={e:'#VALUE!'},_A={e:'#N/A'},_R={e:'#REF!'},_U={e:'#NUM!'},_D={e:'#DIV/0!'},_C={e:'#CIRC!'},_M={e:'#NAME?'},_T='TRUE',_F='FALSE';
 const N=v=>{if(!Y(v,'string'))return v==null?0:Y(v,'object')?v:+v;let s=v.trim(),p=s.at(-1)=='%';if(p)s=s.slice(0,-1);let n=+s;return s&&!/[^0-9.eE+-]/.test(s)&&isFinite(n)?p?n/100:n:_V};const T=v=>Y(v,'string')?v:v==null?'':Y(v,'boolean')?(v?_T:_F):E(v)?v:+v.toPrecision(15)+'';const B=v=>!Y(v,'string')?(v==null?false:Y(v,'object')?v:!!v):(v=v.toLowerCase())=='true'||v=='false'?v=='true':_V;
 const R=v=>Y(v,'number')?0:Y(v,'string')?1:2;const Z=v=>Y(v,'number')?0:Y(v,'string')?'':false;const C=(a,b)=>{a??=Z(b);b??=Z(a);let x=R(a),y=R(b);if(x!=y)return x-y;if(x==1)a=a.toLowerCase(),b=b.toLowerCase();return a<b?-1:a>b?1:0};
 let S,P,CL,MO,IP,EG;const sk=()=>{while(S[P]==' ')P++};const LV=[['=','<>','<','>','<=','>='],'&','+-','*/','^'];
